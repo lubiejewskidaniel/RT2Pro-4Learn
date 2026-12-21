@@ -1,4 +1,43 @@
-# 4Learn – Accessible Digital Learning
+<p align="center"><img src="docs/4learn-banner.png" alt="4Learn — Accessible digital learning" width="100%"></p>
+
+<h1 align="center">4Learn — Accessible Digital Learning</h1>
+<p align="center"><strong>Inclusive Design · Responsible Technology · Collaborative Software Engineering</strong></p>
+<p align="center">Helping adults build confidence with everyday digital technology through accessible lessons, interactive quizzes and privacy-conscious learning.</p>
+<p align="center"><a href="https://lubiejewskidaniel.github.io/RT2Pro/"><strong>Explore 4Learn</strong></a> &nbsp;·&nbsp; <a href="#application-architecture">Architecture</a> &nbsp;·&nbsp; <a href="#team-and-individual-contributions">Team</a> &nbsp;·&nbsp; <a href="#testing-and-evaluation">Testing</a></p>
+
+| Learning content | Engineering | Documented validation | Accessibility evidence |
+| :--- | :--- | :--- | :--- |
+| 4 topics · 20 quiz questions | 3-person MSc team · Framework-free SPA | 61 Shared Foundation test cases before integration | 100/100 Lighthouse on 4 selected pages before integration |
+
+> Lighthouse scores apply only to the tested pages and conditions. Full WCAG 2.2 AA conformance has not been established.
+
+## Engineering highlights
+
+- **Inclusive learning:** adaptable text size and spacing, high contrast, Simple View, semantic navigation and keyboard-friendly interaction.
+- **Privacy-conscious architecture:** optional browser persistence without accounts, a central database or a dedicated backend; learning remains available when optional storage is declined.
+- **Modular delivery:** shared infrastructure supports independent development of Lessons, Quiz and Progress through a common front-end architecture.
+- **Evidence-led engineering:** documented manual and automated accessibility checks, regression testing and a recorded focus/scroll correction.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/Tests/screenshots/HP-01-home-rendering.png" width="100%" alt="Recorded Home page rendering during Shared Foundation testing"></td>
+    <td width="50%"><img src="docs/Tests/screenshots/ST-01-settings-overview.png" width="100%" alt="Recorded Settings page with accessibility and storage preferences"></td>
+  </tr>
+  <tr>
+    <td><strong>Learning entry point</strong><br><sub>Home page test evidence</sub></td>
+    <td><strong>Personalised experience</strong><br><sub>Accessibility and privacy preferences test evidence</sub></td>
+  </tr>
+</table>
+
+*These screenshots are authentic pre-integration development evidence, not newly generated application mock-ups.*
+
+### Individual engineering contribution — Daniel Lubiejewski
+
+As team leader, Daniel coordinated the technical planning and development of the Shared Application Foundation, including the shared interface, hash router, accessibility preferences, consent-aware storage and supporting test evidence. The complete contributions of all three developers are preserved in the [Team and Individual Contributions](#team-and-individual-contributions) section below.
+
+---
+
+## Project context
 
 A collaborative MSc Software Engineering project developed for the Responsible Technology 2 (7WCM2028) module at the University of Hertfordshire.
 
@@ -81,6 +120,26 @@ We chose a lightweight front-end architecture without frameworks, a backend or a
 The application is organised around a Shared Application Foundation and three learning feature modules: Lessons, Quiz and Progress.
 
 The shared foundation provides common navigation, styling, routing, accessibility preferences and storage services. This allowed team members to develop their assigned features separately while working within the same application structure.
+
+```mermaid
+flowchart TD
+    A[Browser: 4Learn] --> F[Shared Application Foundation]
+    F --> R[Hash router and focus management]
+    F --> C[Shared layout and UI components]
+    F --> P[Accessibility preferences]
+    F --> S[Consent-aware storage service]
+    R --> L[Lessons module]
+    R --> Q[Quiz module]
+    R --> G[Progress module]
+    P --> S
+    G --> S
+    S -->|Optional storage allowed| B[(Browser localStorage)]
+    S -->|Optional storage declined| M[In-memory session data]
+```
+
+*Conceptual architecture: a shared foundation connects independently developed learning features; persistence remains a user-controlled local-browser decision.*
+
+[Technical architecture notes](docs/ARCHITECTURE.md) · [Project design decisions](docs/PROJECT_DESIGN.md)
 
 Hash-based routing supports navigation and direct links without requiring server-side routing configuration.
 
@@ -361,6 +420,17 @@ The testing approach included:
 A total of 61 test cases were documented for the Shared Application Foundation before full application integration.
 
 The Home page and three informational pages achieved Lighthouse accessibility scores of 100/100 during pre-integration testing.
+
+| Page | Lighthouse Accessibility | Date | Evidence |
+| :--- | :---: | :--- | :--- |
+| Home | 100/100 | 9 December 2026 | [Home test notes](docs/Tests/test-notes-home-page.md) · [Screenshot](docs/Tests/screenshots/HP-05-lighthouse-desktop.png) |
+| About | 100/100 | 5 December 2026 | [Lighthouse report](docs/Tests/IF-01-about-lighthouse.html) |
+| Accessibility Statement | 100/100 | 5 December 2026 | [Lighthouse report](docs/Tests/IF-01-accessibility-lighthouse.html) |
+| Privacy & Storage | 100/100 | 5 December 2026 | [Lighthouse report](docs/Tests/IF-01-privacy-lighthouse.html) |
+
+Recorded test environment: Microsoft Edge on Windows, local development. The automated assessments flagged further items requiring manual evaluation. See the [informational pages test notes](docs/Tests/test-notes-info-pages.md) for scope and limitations.
+
+**Example of evidence-led improvement:** informational page testing identified an issue where navigation moved keyboard focus but sometimes retained the previous scroll position. The router was adjusted to manage focus and scroll separately; the retested scenario passed. [IF-03 test record](docs/Tests/test-notes-info-pages.md#if-03--focus-and-scroll-management).
 
 These results relate to the tested pages and conditions and should not be interpreted as evidence of full WCAG conformance.
 
