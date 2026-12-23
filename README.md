@@ -121,21 +121,7 @@ The application is organised around a Shared Application Foundation and three le
 
 The shared foundation provides common navigation, styling, routing, accessibility preferences and storage services. This allowed team members to develop their assigned features separately while working within the same application structure.
 
-```mermaid
-flowchart TD
-    A[Browser: 4Learn] --> F[Shared Application Foundation]
-    F --> R[Hash router and focus management]
-    F --> C[Shared layout and UI components]
-    F --> P[Accessibility preferences]
-    F --> S[Consent-aware storage service]
-    R --> L[Lessons module]
-    R --> Q[Quiz module]
-    R --> G[Progress module]
-    P --> S
-    G --> S
-    S -->|Optional storage allowed| B[(Browser localStorage)]
-    S -->|Optional storage declined| M[In-memory session data]
-```
+![System architecture diagram — RT2Pro-4Learn](architecture.svg)
 
 *Conceptual architecture: a shared foundation connects independently developed learning features; persistence remains a user-controlled local-browser decision.*
 
